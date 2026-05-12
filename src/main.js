@@ -14,9 +14,9 @@ const statusText = document.querySelector('#statusText');
 const startButton = document.querySelector('#startButton');
 const objectButtons = document.querySelectorAll('[data-object]');
 const appBuildId = 'monochrome-webcam-panel-20260511-001';
-const externalShape1Url = './external-data/models/shape1.glb';
-const externalShape2Url = './external-data/models/shape2.glb';
-const environmentMapUrl = './HDR/church_meeting_room_2k.hdr';
+const externalShape1Url = new URL('../external-data/models/shape1.glb', import.meta.url).href;
+const externalShape2Url = new URL('../external-data/models/shape2.glb', import.meta.url).href;
+const environmentMapUrl = new URL('../HDR/church_meeting_room_2k.hdr', import.meta.url).href;
 
 if (window.location.protocol !== 'file:') {
   const currentUrl = new URL(window.location.href);
@@ -272,7 +272,7 @@ async function loadExternalShape1Object() {
 
   const arrayBuffer = await response.arrayBuffer();
   const gltf = await new Promise((resolve, reject) => {
-    gltfLoader.parse(arrayBuffer, './external-data/models/', resolve, reject);
+    gltfLoader.parse(arrayBuffer, new URL('.', externalShape1Url).href, resolve, reject);
   });
 
   externalShape1Object = normalizeLoadedObject(gltf.scene, { preserveOriginalData: true });
@@ -298,7 +298,7 @@ async function loadExternalShape2Object() {
 
   const arrayBuffer = await response.arrayBuffer();
   const gltf = await new Promise((resolve, reject) => {
-    gltfLoader.parse(arrayBuffer, './external-data/models/', resolve, reject);
+    gltfLoader.parse(arrayBuffer, new URL('.', externalShape2Url).href, resolve, reject);
   });
 
   externalShape2Object = normalizeLoadedObject(gltf.scene);
