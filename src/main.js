@@ -14,9 +14,10 @@ const statusText = document.querySelector('#statusText');
 const startButton = document.querySelector('#startButton');
 const objectButtons = document.querySelectorAll('[data-object]');
 const appBuildId = 'monochrome-webcam-panel-20260511-001';
-const externalShape1Url = new URL('../external-data/models/shape1.glb', import.meta.url).href;
-const externalShape2Url = new URL('../external-data/models/shape2.glb', import.meta.url).href;
-const environmentMapUrl = new URL('../HDR/church_meeting_room_2k.hdr', import.meta.url).href;
+const publicBaseUrl = new URL(import.meta.env.BASE_URL || './', window.location.href);
+const externalShape1Url = new URL('external-data/models/shape1.glb', publicBaseUrl).href;
+const externalShape2Url = new URL('external-data/models/shape2.glb', publicBaseUrl).href;
+const environmentMapUrl = new URL('HDR/church_meeting_room_2k.hdr', publicBaseUrl).href;
 
 if (window.location.protocol !== 'file:') {
   const currentUrl = new URL(window.location.href);
