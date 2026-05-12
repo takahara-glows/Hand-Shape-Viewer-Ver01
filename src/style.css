@@ -1,0 +1,275 @@
+:root {
+  color: #f7fbff;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #000;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: fixed;
+  z-index: 10;
+  top: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  max-width: min(460px, calc(100vw - 36px));
+  min-height: 44px;
+  padding: 10px 14px;
+  gap: 10px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 8px;
+  background: rgb(0 0 0 / 72%);
+  box-shadow: 0 18px 60px rgb(0 0 0 / 25%);
+  backdrop-filter: blur(14px);
+}
+
+.hud p {
+  margin: 0;
+  color: #f2f2f2;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.status-dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  box-shadow: 0 0 14px rgb(255 255 255 / 60%);
+}
+
+.status-dot[data-mode='active'] {
+  background: #fff;
+  box-shadow: 0 0 16px rgb(255 255 255 / 80%);
+}
+
+.status-dot[data-mode='idle'] {
+  background: #9a9a9a;
+  box-shadow: 0 0 16px rgb(180 180 180 / 70%);
+}
+
+.status-dot[data-mode='error'] {
+  background: #4c4c4c;
+  box-shadow: 0 0 16px rgb(255 255 255 / 45%);
+}
+
+.webcam-panel {
+  position: fixed;
+  z-index: 20;
+  right: 18px;
+  bottom: 18px;
+  width: min(240px, 34vw);
+  padding: 8px;
+  border: 3px solid rgb(255 255 255 / 24%);
+  border-radius: 8px;
+  background: rgb(0 0 0 / 72%);
+  box-shadow: 0 18px 60px rgb(0 0 0 / 34%);
+  backdrop-filter: blur(14px);
+}
+
+#webcam {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 6px;
+  background: #111;
+  transform: scaleX(-1);
+}
+
+.start-button {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border: 2px solid rgb(255 255 255 / 78%);
+  border-radius: 6px;
+  color: #000;
+  background: #f5f5f5;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.start-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.start-button[hidden] {
+  display: none;
+}
+
+.object-picker {
+  position: fixed;
+  z-index: 20;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 8px;
+  background: rgb(0 0 0 / 72%);
+  box-shadow: 0 18px 60px rgb(0 0 0 / 25%);
+  backdrop-filter: blur(14px);
+}
+
+.object-button {
+  min-width: 76px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #e6e6e6;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.object-button:hover,
+.object-button.is-active {
+  border-color: rgb(255 255 255 / 70%);
+  color: #000;
+  background: #f5f5f5;
+}
+
+.gesture-guide {
+  position: fixed;
+  z-index: 12;
+  right: 276px;
+  bottom: 18px;
+  left: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(104px, 1fr));
+  gap: 10px;
+  pointer-events: none;
+}
+
+.gesture-card {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  min-height: 88px;
+  padding: 10px 14px;
+  gap: 12px;
+  border: 3px solid rgb(255 255 255 / 22%);
+  border-radius: 8px;
+  background: rgb(0 0 0 / 68%);
+  box-shadow: 0 18px 60px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(14px);
+}
+
+.gesture-card img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.gesture-card p {
+  margin: 0;
+}
+
+.gesture-card strong,
+.gesture-card span {
+  display: block;
+  line-height: 1.15;
+}
+
+.gesture-card strong {
+  color: #f8fbff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.gesture-card span {
+  margin-top: 4px;
+  color: #c7d2df;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .hud {
+    top: 12px;
+    left: 12px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .webcam-panel {
+    width: 150px;
+  }
+
+  .start-button {
+    min-height: 36px;
+  }
+
+  .object-picker {
+    top: auto;
+    right: 12px;
+    bottom: 76px;
+  }
+
+  .object-button {
+    min-width: 58px;
+    font-size: 12px;
+  }
+
+  .gesture-guide {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .gesture-card {
+    min-height: 72px;
+    grid-template-columns: 52px minmax(0, 1fr);
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .gesture-card img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .gesture-card strong {
+    font-size: 11px;
+  }
+
+  .gesture-card span {
+    font-size: 11px;
+  }
+}

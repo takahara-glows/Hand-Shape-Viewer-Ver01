@@ -1,0 +1,26 @@
+{
+  "name": "Shape 2 - A",
+  "color": "#ffc857",
+  "emissive": "#3b2200",
+  "scale": 1.15,
+  "parts": [
+    {
+      "type": "box",
+      "size": [0.28, 1.95, 0.42],
+      "position": [-0.36, 0, 0],
+      "rotation": [0, 0, -0.22]
+    },
+    {
+      "type": "box",
+      "size": [0.28, 1.95, 0.42],
+      "position": [0.36, 0, 0],
+      "rotation": [0, 0, 0.22]
+    },
+    {
+      "type": "box",
+      "size": [0.98, 0.24, 0.44],
+      "position": [0, -0.18, 0.02],
+      "rotation": [0, 0, 0]
+    }
+  ]
+}

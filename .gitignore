@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# Logs and local environment files
+*.log
+.env
+.env.*
+!.env.example
+
+# Local editor files
+.idea/
+.vscode/
+
+# Working/source backups that are not required to run the demo
+3D.html
+3D_0507/
+playground-bundled/
+*.blend1
+UI/ORG/
+external-data/models/XXX/*_OLD.glb

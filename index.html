@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Hand Shape Viewer Ver01</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene"></canvas>
+      <section class="hud" aria-live="polite">
+        <div class="status-dot" id="statusDot"></div>
+        <p id="statusText">Press WebCam ON</p>
+      </section>
+      <section class="object-picker" aria-label="3Dオブジェクト選択">
+        <button class="object-button is-active" type="button" data-object="cube">Shape 1</button>
+        <button class="object-button" type="button" data-object="letter">Shape 2</button>
+        <button class="object-button" type="button" data-object="knot">Shape 3</button>
+      </section>
+      <section class="gesture-guide" aria-label="ハンドサイン説明">
+        <article class="gesture-card">
+          <img src="./UI/01_ROTATE.png" alt="" />
+          <p><strong>ROTATE</strong><span>回転</span></p>
+        </article>
+        <article class="gesture-card">
+          <img src="./UI/02_ZOOM.png" alt="" />
+          <p><strong>ZOOM</strong><span>拡大・縮小</span></p>
+        </article>
+        <article class="gesture-card">
+          <img src="./UI/03_COUNT.png" alt="" />
+          <p><strong>COUNT</strong><span>個数変更</span></p>
+        </article>
+        <article class="gesture-card">
+          <img src="./UI/04_SHAPE.png" alt="" />
+          <p><strong>SHAPE</strong><span>形状変更</span></p>
+        </article>
+      </section>
+      <section class="webcam-panel" aria-label="WebCam control">
+        <video id="webcam" autoplay playsinline muted></video>
+        <button class="start-button" id="startButton" type="button">WebCam ON</button>
+      </section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
